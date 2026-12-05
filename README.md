@@ -90,7 +90,7 @@ Le fichier `Dashboard_Churn_Bancaire.pbix` utilise les prédictions du jeu de te
 
 1. **Page 1 — Analyse Clients :** indicateurs clés, comparaison par pays, effet du nombre de produits et du statut d'activité.
 2. **Page 2 — Performance Modèles ML :** comparaison des 4 modèles, importance des variables et matrice de confusion.
-3. **Page 3 — Clients à Risque :** encours total à risque (23 948 461 $), répartition par tranche de probabilité et liste d'intervention prioritaire, triée par solde décroissant.
+3. **Page 3 — Clients à Risque :** Solde total à risque (23 948 461 $), répartition par tranche de probabilité et liste d'intervention prioritaire, triée par solde décroissant.
 
 ![Analyse Clients](images/page1_analyse_clients.png)
 ![Performance Modèles ML](images/page2_performance_ml.png)
