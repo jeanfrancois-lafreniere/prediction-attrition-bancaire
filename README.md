@@ -63,7 +63,7 @@ prediction-attrition-bancaire/
 
 ### Ce que montrent les tests
 
-- **L'Allemagne part beaucoup plus :** 32,44 % d'attrition, soit le double de la France (16,17 %) et de l'Espagne (16,67 %). Le solde moyen allemand (~119 730\$) est aussi presque le double de celui de la France (~62 093\$) et de l'Espagne (~61 818\$) : perdre un client allemand coûte donc plus cher.
+- **L'Allemagne part beaucoup plus :** 32,44 % d'attrition, soit le double de la France (16,17 %) et de l'Espagne (16,67 %). Le solde moyen allemand (~119 730$) est aussi presque le double de celui de la France (~62 093$) et de l'Espagne (~61 818$) : perdre un client allemand coûte donc plus cher.
 - **L'activité et le nombre de produits comptent :** les clients inactifs partent plus (26,87 % contre 14,27 % pour les actifs). Avoir 2 produits protège : 7,60 % d'attrition contre 27,71 % avec un seul produit. Avec 3 ou 4 produits, le taux grimpe à plus de 82 % — mais ces groupes sont très petits, donc à interpréter avec prudence.
 - **Les partants sont plus âgés et plus riches :** 44,84 ans en moyenne contre 37,41 ans, et un solde de      91 109$ contre 72 743$. Le type de carte, la possession d'une carte de crédit, le salaire estimé et l'ancienneté n'ont pas d'effet significatif.
 
