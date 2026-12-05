@@ -80,7 +80,7 @@ prediction-attrition-bancaire/
 
 - **Variables les plus importantes :** nombre de produits (22,5 %), membre actif (19,4 %), âge (15,8 %) et Allemagne (10,8 %) — ensemble, 68,5 % de l'importance totale.
 - **Matrice de confusion (seuil 0,50) :** 1 530 vrais négatifs, 62 faux positifs, 204 faux négatifs, 204 vrais positifs. Précision de 76,7 % (quand le modèle prédit un départ, il a raison plus de 3 fois sur 4) et rappel de 50,0 % (un partant sur deux est détecté).
-- **Clients à risque :** 266 clients prédits à risque (probabilité ≥ 50 %), pour un encours total de 23 948 461 $ (solde moyen de 90 032 $, probabilité moyenne de 75,54 %). Répartition : 163 en risque critique (≥ 70 %), 103 en risque élevé (50–69 %), 196 en risque modéré (30–49 %) et 1 538 en risque faible (< 30 %).
+- **Clients à risque :** 266 clients prédits à risque (probabilité ≥ 50 %), pour un solde total à risque de 23 948 461 $ (solde moyen de 90 032 $, probabilité moyenne de 75,54 %). Répartition : 163 en risque critique (≥ 70 %), 103 en risque élevé (50–69 %), 196 en risque modéré (30–49 %) et 1 538 en risque faible (< 30 %).
 
 ---
 
