@@ -1,3 +1,5 @@
+[![Open In Colab](https://colab.research.google.com/github/jeanfrancois-lafreniere/prediction-attrition-bancaire/blob/main/notebooks/Analyse_Churn_Bancaire_SCI1402.ipynb)](https://colab.research.google.com/github/jeanfrancois-lafreniere/prediction-attrition-bancaire/blob/main/notebooks/Analyse_Churn_Bancaire_SCI1402.ipynb)
+
 # Prédiction de l'attrition bancaire (Customer Churn) — Python & Power BI
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
