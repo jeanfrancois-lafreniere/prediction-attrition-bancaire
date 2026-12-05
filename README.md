@@ -5,113 +5,102 @@
 ![XGBoost](https://img.shields.io/badge/XGBoost-Gradient%20Boosting-EB4034)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
 
-Projet d'intégration réalisé dans le cadre du **Certificat en science des données (SCI 1402)** à l'**Université TÉLUQ**. L'objectif est d'identifier les facteurs statistiquement associés au départ des clients d'une banque ($N = 10\,000$), de bâtir un modèle prédictif robuste et de déployer un outil décisionnel interactif dans Power BI permettant de prioriser les actions de rétention.
+Projet d'intégration réalisé dans le cadre du **Certificat en science des données (SCI 1402)** à l'**Université TÉLUQ**. J'ai construit un modèle pour prédire quels clients risquent de quitter leur banque, et un tableau de bord Power BI pour aider les équipes à agir avant le départ.
 
 ---
 
-## 1. Contexte et objectifs d'affaires
+## 1. Contexte et objectifs
 
-L'acquisition d'un nouveau client bancaire coûte nettement plus cher que la rétention d'un client existant. Face à un taux d'attrition global de **20,37 %**, ce projet répond à trois besoins opérationnels :
+Garder un client coûte beaucoup moins cher que d'en acquérir un nouveau. Avec un taux d'attrition de **20,38 %** (2 038 départs sur 10 000 clients), ce projet répond à trois besoins :
 
-1. **Comprendre les profils à risque** grâce à des tests d'hypothèses inférentiels rigoureux (sans confondre corrélation et causalité).
-2. **Prédire la probabilité de départ** de chaque client à l'aide d'algorithmes d'apprentissage supervisé évalués sur des données hors échantillon.
-3. **Outiller les équipes d'affaires** via un rapport Power BI en trois volets reliant l'analyse exploratoire, la performance des modèles et une liste d'intervention prioritaire chiffrée en dollars.
+1. **Comprendre** qui sont les clients à risque, avec des tests statistiques.
+2. **Prédire** la probabilité de départ de chaque client, avec des modèles d'apprentissage supervisé.
+3. **Agir** grâce à un tableau de bord Power BI qui priorise les clients à contacter.
 
 ---
 
 ## 2. Structure du dépôt
 
-```text
-bank-customer-churn/
+prediction-attrition-bancaire/
 │
 ├── notebooks/
-│   └── Analyse_Churn_Bancaire_SCI1402.ipynb   # Pipeline complet (EDA, tests statistiques, ML, exports CSV)
+│ └── Analyse_Churn_Bancaire_SCI1402.ipynb # Pipeline complet (EDA, tests statistiques, ML, exports CSV)
 │
 ├── data/
-│   ├── Customer-Churn-Records.csv             # Jeu de données brut (10 000 clients)
-│   ├── bank_churn_predictions_powerbi.csv     # Prédictions hors échantillon (jeu de test, n = 2 000)
-│   ├── comparaison_modeles_powerbi.csv        # Métriques numériques de validation croisée (k = 5)
-│   └── importance_xgboost.csv                 # Contribution relative des 16 variables explicatives
+│ ├── Customer-Churn-Records.csv # Jeu de données brut (10 000 clients)
+│ ├── bank_churn_predictions_powerbi.csv # Prédictions sur le jeu de test (n = 2 000)
+│ ├── comparaison_modeles_powerbi.csv # Métriques de validation croisée (k = 5)
+│ └── importance_xgboost.csv # Importance des 16 variables explicatives
 │
 ├── powerbi/
-│   └── Dashboard_Churn_Bancaire.pbix          # Tableau de bord interactif (3 pages)
+│ └── Dashboard_Churn_Bancaire.pbix # Tableau de bord interactif (3 pages)
 │
 ├── images/
-│   ├── page1_analyse_clients.png              # Capture de la Page 1 (Analyse Clients)
-│   ├── page2_performance_ml.png               # Capture de la Page 2 (Performance Modèles ML)
-│   └── page3_clients_a_risque.png             # Capture de la Page 3 (Clients à Risque)
+│ ├── page1_analyse_clients.png
+│ ├── page2_performance_ml.png
+│ └── page3_clients_a_risque.png
 │
 └── README.md
 
-```
+
 
 ---
 
-## 3. Méthodologie et rigueur analytique
+## 3. Méthodologie
 
-* **Prévention de la fuite de données (*Data Leakage*) :** La variable `Complain` (présentant une corrélation quasi parfaite de ~0,99 avec `Exited`, car enregistrée au moment de la plainte de fermeture) a été exclue avant la modélisation, au même titre que les identifiants non informatifs (`RowNumber`, `CustomerId`, `Surname`).
-* **Séparation stratifiée (80 / 20) :** Le jeu de données a été divisé avec `train_test_split(..., stratify=y, random_state=42)` afin de préserver exactement la proportion de départs (~20,4 %) dans l'ensemble d'entraînement ($n = 8\,000$) et l'ensemble de test ($n = 2\,000$).
-* **Tests statistiques adaptés à l'hétéroscédasticité :**
-  * **Tests du Khi-deux ($\chi^2$) et tableaux croisés en pourcentages** pour les variables catégorielles.
-  * **Tests *t* de Welch** (`equal_var=False`) pour comparer les moyennes entre clients fidèles et partants malgré le déséquilibre des classes et l'inégalité des variances.
-  * **ANOVA de Welch et test post-hoc de Games-Howell** (`pingouin`) pour analyser les disparités financières entre marchés géographiques.
-* **Validation croisée stratifiée ($k = 5$) :** Comparaison de 4 familles de modèles (*Régression Logistique*, *Arbre de Décision*, *Random Forest* et *XGBoost*) selon le **ROC-AUC**, le **F1-Score** et le **Rappel**.
+- **Fuite de données évitée :** la variable `Complain` est presque parfaitement corrélée avec `Exited` (0,996) : 99,51 % des clients ayant une plainte sont partis, contre 0,05 % sinon. Je l'ai donc exclue de la modélisation, comme les identifiants (`RowNumber`, `CustomerId`, `Surname`).
+- **Séparation stratifiée (80 / 20) :** 8 000 clients pour l'entraînement, 2 000 pour le test, avec le même taux d'attrition (~20,4 %) dans les deux groupes.
+- **Tests statistiques :** khi-deux pour les variables catégorielles, tests t de Welch pour comparer les moyennes, ANOVA de Welch avec test post-hoc de Games-Howell pour comparer les pays.
+- **Validation croisée stratifiée (k = 5) :** comparaison de 4 modèles — régression logistique, arbre de décision, forêt aléatoire et XGBoost — selon l'AUC, le F1 et le rappel.
 
 ---
 
 ## 4. Principaux résultats
 
-### A. Constats de l'analyse exploratoire et inférentielle
+### Ce que montrent les tests
 
-* **Disparité géographique majeure :** Le test du Khi-deux rejette l'indépendance ($p < 0{,}001$). L'Allemagne affiche un taux de départ de **32,44 %**, soit le double de la France (**16,15 %**) et de l'Espagne (**16,67 %**). L'ANOVA de Welch et le test de Games-Howell démontrent également que le solde moyen en Allemagne (**~119 730 $**) est presque deux fois supérieur à celui de la France (**~62 093 $**) et de l'Espagne (**~61 818 $**), rendant l'attrition allemande particulièrement coûteuse.
-* **Engagement et équipement produit :** Les membres inactifs quittent nettement plus la banque (**26,85 %**) que les membres actifs (**14,27 %**). Par ailleurs, détenir **2 produits** réduit fortement le taux d'attrition (**7,58 %** contre **27,71 %** pour 1 produit), tandis que le risque grimpe fortement à **3 ou 4 produits** (> 82 %).
-* **Profil démographique et financier :** Les clients qui quittent sont significativement plus âgés (moyenne de **44,8 ans** contre **37,4 ans**, $p < 0{,}001$) et détiennent un solde bancaire plus élevé (**91 108 $** contre **72 745 $**, $p < 0{,}001$). À l'inverse, le type de carte, la possession d'une carte de crédit, le salaire estimé et l'ancienneté n'ont pas d'effet statistiquement significatif ($p > 0{,}05$).
+- **L'Allemagne part beaucoup plus :** 32,44 % d'attrition, soit le double de la France (16,17 %) et de l'Espagne (16,67 %). Le solde moyen allemand (~119 730 $) est aussi presque le double de celui de la France (~62 093 $) et de l'Espagne (~61 818 $) : perdre un client allemand coûte donc plus cher.
+- **L'activité et le nombre de produits comptent :** les clients inactifs partent plus (26,87 % contre 14,27 % pour les actifs). Avoir 2 produits protège : 7,60 % d'attrition contre 27,71 % avec un seul produit. Avec 3 ou 4 produits, le taux grimpe à plus de 82 % — mais ces groupes sont très petits, donc à interpréter avec prudence.
+- **Les partants sont plus âgés et plus riches :** 44,84 ans en moyenne contre 37,41 ans, et un solde de 91 109 $ contre 72 743 $. Le type de carte, la possession d'une carte de crédit, le salaire estimé et l'ancienneté n'ont pas d'effet significatif.
 
-### B. Performance des modèles (Validation croisée stratifiée $k = 5$)
+### Performance des modèles (validation croisée, k = 5)
 
-| Modèle | ROC-AUC (CV) | F1-Score (CV) | Rappel (CV) |
-| :--- | :---: | :---: | :---: |
+| Modèle | AUC | F1 | Rappel |
+| --- | --- | --- | --- |
 | **XGBoost** | **0,8633 ± 0,0081** | **0,5935 ± 0,0076** | **0,4843 ± 0,0116** |
-| **Random Forest** | 0,8517 ± 0,0092 | 0,5712 ± 0,0174 | 0,4509 ± 0,0181 |
-| **Arbre de Décision (`max_depth=3`)** | 0,7955 ± 0,0094 | 0,4168 ± 0,0405 | 0,2826 ± 0,0380 |
-| **Régression Logistique** | 0,7644 ± 0,0060 | 0,3157 ± 0,0203 | 0,2149 ± 0,0171 |
+| Random Forest | 0,8517 ± 0,0092 | 0,5712 ± 0,0174 | 0,4509 ± 0,0181 |
+| Arbre de décision (max_depth=3) | 0,7955 ± 0,0094 | 0,4168 ± 0,0405 | 0,2826 ± 0,0380 |
+| Régression logistique | 0,7644 ± 0,0060 | 0,3157 ± 0,0203 | 0,2149 ± 0,0171 |
 
-### C. Évaluation finale de XGBoost et segmentation du risque ($n = 2\,000$)
+### XGBoost sur le jeu de test (n = 2 000)
 
-* **Variables les plus déterminantes :** `NumOfProducts` (22,5 %), `IsActiveMember` (19,4 %), `Age` (15,8 %) et `Geography_Germany` (10,8 %) concentrent près de **68,5 %** de l'importance totale du modèle.
-* **Matrice de confusion (au seuil standard de 0,50) :**
-  * **Vrais Négatifs (VN) :** 1 530 | **Faux Positifs (FP) :** 62
-  * **Faux Négatifs (FN) :** 204 | **Vrais Positifs (VP) :** 204
-  * **Précision :** **76,7 %** (lorsque le modèle prédit un départ, il a raison plus de 3 fois sur 4) | **Rappel :** **50,0 %** (la moitié des départs réels sont interceptés).
-* **Impact financier et segmentation des probabilités :** Sur les 2 000 clients évalués, les **266 clients prédits à risque** ($\text{probabilité} \ge 50\,\%$) représentent un encours total menacé de **23 948 461 $** (solde moyen de **92 116 $** et probabilité moyenne de départ de **75,54 %**). La segmentation complète répartit le portefeuille en **163 clients** en risque *Critique* ($\ge 70\,\%$), **103** en risque *Élevé* ($50\,\% - 69\,\%$), **196** en risque *Modéré* ($30\,\% - 49\,\%$) et **1 538** en risque *Faible* ($< 30\,\%$).
+- **Variables les plus importantes :** nombre de produits (22,5 %), membre actif (19,4 %), âge (15,8 %) et Allemagne (10,8 %) — ensemble, 68,5 % de l'importance totale.
+- **Matrice de confusion (seuil 0,50) :** 1 530 vrais négatifs, 62 faux positifs, 204 faux négatifs, 204 vrais positifs. Précision de 76,7 % (quand le modèle prédit un départ, il a raison plus de 3 fois sur 4) et rappel de 50,0 % (un partant sur deux est détecté).
+- **Clients à risque :** 266 clients prédits à risque (probabilité ≥ 50 %), pour un encours total de 23 948 461 $ (solde moyen de 90 032 $, probabilité moyenne de 75,54 %). Répartition : 163 en risque critique (≥ 70 %), 103 en risque élevé (50–69 %), 196 en risque modéré (30–49 %) et 1 538 en risque faible (< 30 %).
 
 ---
 
-## 5. Tableau de bord décisionnel Power BI (3 pages)
+## 5. Tableau de bord Power BI (3 pages)
 
-Le fichier `Dashboard_Churn_Bancaire.pbix` exploite les prédictions hors échantillon du jeu de test ($n = 2\,000$) et des mesures DAX personnalisées :
+Le fichier `Dashboard_Churn_Bancaire.pbix` utilise les prédictions du jeu de test (n = 2 000) :
 
-1. **Page 1 — Analyse Clients :** Indicateurs clés du jeu de test, comparaison géographique entre taux réel et prédit, impact du nombre de produits, écart selon le statut d'activité et filtre dynamique par pays.
-2. **Page 2 — Performance Modèles ML :** Comparaison visuelle des scores CV des 4 modèles, classement des 16 variables explicatives de XGBoost et matrice de confusion interactive.
-3. **Page 3 — Clients à Risque (Outil opérationnel de rétention) :** Quantification de l'encours total à risque (**23 948 461 $**), distribution des clients par tranche de probabilité et tableau d'intervention prioritaire trié par solde décroissant, filtrable par pays et niveau de risque.
-
-![Analyse Clients](images/page1_analyse_clients.png)
-![Performance Modèles ML](images/page2_performance_ml.png)
-![Clients à Risque](images/page3_clients_a_risque.png)
+1. **Page 1 — Analyse Clients :** indicateurs clés, comparaison par pays, effet du nombre de produits et du statut d'activité.
+2. **Page 2 — Performance Modèles ML :** comparaison des 4 modèles, importance des variables et matrice de confusion.
+3. **Page 3 — Clients à Risque :** encours total à risque (23 948 461 $), répartition par tranche de probabilité et liste d'intervention prioritaire, triée par solde décroissant.
 
 ---
 
-## 6. Recommandations d'affaires
+## 6. Recommandations
 
-1. **Plan de rétention prioritaire sur les encours élevés et le marché allemand :** Déployer des appels proactifs auprès des 163 clients en tranche *Critique* ($\ge 70\,\%$) triés par solde bancaire (Page 3), en ciblant particulièrement les clients allemands inactifs âgés de 40 à 60 ans où les soldes moyens avoisinent 120 000 $.
-2. **Stratégie de vente croisée (*Cross-Selling* maîtrisé) :** Encourager l'adoption d'un **2e produit bancaire** chez les clients mono-produit (le taux de churn chutant de 27,7 % à 7,6 %), tout en auditant l'expérience des détenteurs de 3 ou 4 produits pour corriger les frictions tarifaires ou opérationnelles.
-3. **Campagnes de réactivation préventive :** Déclencher des relances automatisées dès qu'un client bascule vers un statut inactif (`IsActiveMember = 0`).
-4. **Optimisation du seuil de décision :** Abaisser le seuil d'intervention autour de `0,30` lors des campagnes numériques à faible coût unitaire afin d'inclure les **196 clients de la tranche Modérée (30 % - 49 %)** et d'intercepter davantage de faux négatifs en France et en Espagne.
+1. **Contacter d'abord les 163 clients en risque critique** (probabilité ≥ 70 %), triés par solde — surtout les clients allemands inactifs de 40 à 60 ans, dont les soldes avoisinent 120 000 $.
+2. **Proposer un 2e produit** aux clients en ayant un seul : le taux d'attrition passe de 27,71 % à 7,60 %. Vérifier aussi ce qui ne va pas chez les détenteurs de 3 ou 4 produits.
+3. **Réagir dès qu'un client devient inactif** : relances automatisées quand `IsActiveMember` passe à 0.
+4. **Baisser le seuil d'intervention à 0,30** pour les campagnes peu coûteuses, pour inclure les 196 clients en risque modéré (30–49 %) et rater moins de partants en France et en Espagne.
 
 ---
 
-## 7. Technologies utilisées et auteur
+## 7. Technologies et auteur
 
-* **Langage et bibliothèques :** Python (`pandas`, `numpy`, `scipy`, `pingouin`, `scikit-learn`, `xgboost`, `matplotlib`, `seaborn`)
-* **Business Intelligence :** Microsoft Power BI Desktop (Power Query, modélisation, colonnes calculées et mesures DAX)
-* **Auteur :** Jean-François Lafrenière — Étudiant au Certificat en science des données, Université TÉLUQ
+- **Langage et bibliothèques :** Python (`pandas`, `numpy`, `scipy`, `pingouin`, `scikit-learn`, `xgboost`, `matplotlib`, `seaborn`)
+- **Business Intelligence :** Microsoft Power BI Desktop (Power Query, modélisation, mesures DAX)
+- **Auteur :** Jean-François Lafrenière — Étudiant au Certificat en science des données, Université TÉLUQ
