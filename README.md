@@ -21,6 +21,7 @@ Garder un client coûte beaucoup moins cher que d'en acquérir un nouveau. Avec 
 
 ## 2. Structure du dépôt
 
+```
 prediction-attrition-bancaire/
 │
 ├── notebooks/
@@ -41,6 +42,7 @@ prediction-attrition-bancaire/
 │ └── page3_clients_a_risque.png
 │
 └── README.md
+```
 
 
 
