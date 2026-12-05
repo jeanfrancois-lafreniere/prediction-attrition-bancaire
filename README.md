@@ -65,7 +65,7 @@ prediction-attrition-bancaire/
 
 - **L'Allemagne part beaucoup plus :** 32,44 % d'attrition, soit le double de la France (16,17 %) et de l'Espagne (16,67 %). Le solde moyen allemand (~119 730\$) est aussi presque le double de celui de la France (~62 093\$) et de l'Espagne (~61 818\$) : perdre un client allemand coûte donc plus cher.
 - **L'activité et le nombre de produits comptent :** les clients inactifs partent plus (26,87 % contre 14,27 % pour les actifs). Avoir 2 produits protège : 7,60 % d'attrition contre 27,71 % avec un seul produit. Avec 3 ou 4 produits, le taux grimpe à plus de 82 % — mais ces groupes sont très petits, donc à interpréter avec prudence.
-- **Les partants sont plus âgés et plus riches :** 44,84 ans en moyenne contre 37,41 ans, et un solde de 91 109 $ contre 72 743 $. Le type de carte, la possession d'une carte de crédit, le salaire estimé et l'ancienneté n'ont pas d'effet significatif.
+- **Les partants sont plus âgés et plus riches :** 44,84 ans en moyenne contre 37,41 ans, et un solde de      91 109$ contre 72 743$. Le type de carte, la possession d'une carte de crédit, le salaire estimé et l'ancienneté n'ont pas d'effet significatif.
 
 ### Performance des modèles (validation croisée, k = 5)
 
@@ -80,7 +80,7 @@ prediction-attrition-bancaire/
 
 - **Variables les plus importantes :** nombre de produits (22,5 %), membre actif (19,4 %), âge (15,8 %) et Allemagne (10,8 %) — ensemble, 68,5 % de l'importance totale.
 - **Matrice de confusion (seuil 0,50) :** 1 530 vrais négatifs, 62 faux positifs, 204 faux négatifs, 204 vrais positifs. Précision de 76,7 % (quand le modèle prédit un départ, il a raison plus de 3 fois sur 4) et rappel de 50,0 % (un partant sur deux est détecté).
-- **Clients à risque :** 266 clients prédits à risque (probabilité ≥ 50 %), pour un solde total à risque de 23 948 461 $ (solde moyen de 90 032 $, probabilité moyenne de 75,54 %). Répartition : 163 en risque critique (≥ 70 %), 103 en risque élevé (50–69 %), 196 en risque modéré (30–49 %) et 1 538 en risque faible (< 30 %).
+- **Clients à risque :** 266 clients prédits à risque (probabilité ≥ 50 %), pour un solde total à risque de 23 948 461$ (solde moyen de 90 032$, probabilité moyenne de 75,54 %). Répartition : 163 en risque critique (≥ 70 %), 103 en risque élevé (50–69 %), 196 en risque modéré (30–49 %) et 1 538 en risque faible (< 30 %).
 
 ---
 
@@ -90,7 +90,7 @@ Le fichier `Dashboard_Churn_Bancaire.pbix` utilise les prédictions du jeu de te
 
 1. **Page 1 — Analyse Clients :** indicateurs clés, comparaison par pays, effet du nombre de produits et du statut d'activité.
 2. **Page 2 — Performance Modèles ML :** comparaison des 4 modèles, importance des variables et matrice de confusion.
-3. **Page 3 — Clients à Risque :** Solde total à risque (23 948 461 $), répartition par tranche de probabilité et liste d'intervention prioritaire, triée par solde décroissant.
+3. **Page 3 — Clients à Risque :** Solde total à risque (23 948 461$), répartition par tranche de probabilité et liste d'intervention prioritaire, triée par solde décroissant.
 
 ![Analyse Clients](images/page1_analyse_clients.png)
 ![Performance Modèles ML](images/page2_performance_ml.png)
@@ -99,7 +99,7 @@ Le fichier `Dashboard_Churn_Bancaire.pbix` utilise les prédictions du jeu de te
 
 ## 6. Recommandations
 
-1. **Contacter d'abord les 163 clients en risque critique** (probabilité ≥ 70 %), triés par solde — surtout les clients allemands inactifs de 40 à 60 ans, dont les soldes avoisinent 120 000 $.
+1. **Contacter d'abord les 163 clients en risque critique** (probabilité ≥ 70 %), triés par solde — surtout les clients allemands inactifs de 40 à 60 ans, dont les soldes avoisinent 120 000$.
 2. **Proposer un 2e produit** aux clients en ayant un seul : le taux d'attrition passe de 27,71 % à 7,60 %. Vérifier aussi ce qui ne va pas chez les détenteurs de 3 ou 4 produits.
 3. **Réagir dès qu'un client devient inactif** : relances automatisées quand `IsActiveMember` passe à 0.
 4. **Baisser le seuil d'intervention à 0,30** pour les campagnes peu coûteuses, pour inclure les 196 clients en risque modéré (30–49 %) et rater moins de partants en France et en Espagne.
